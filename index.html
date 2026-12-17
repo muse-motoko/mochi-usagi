@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>もちうさ｜ただ、もちもちするだけ。</title>
+<meta name="description" content="ただ、もちもちするだけ。うさぎさんをもちもちしてね。">
+<meta name="author" content="wagomuchan／もとこ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="もちうさ">
+<meta property="og:description" content="ただ、もちもちするだけ。">
+<meta property="og:url" content="https://muse-motoko.github.io/mochi-usagi/">
+<meta property="og:image" content="https://muse-motoko.github.io/mochi-usagi/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="titles">
+    <h1>もちうさ</h1>
+    <p class="hook">ただ、もちもちするだけ。</p>
+  </div>
+  <!-- 小さな補助ボタンの置き場所（右上端。うさぎの描画領域の外） -->
+  <div class="aux" id="aux">
+    <button type="button" id="btn-share" aria-label="シェア">シェア</button>
+    <button type="button" id="btn-sound" aria-label="おと" aria-pressed="true">おと</button>
+  </div>
+</header>
+
+<main class="stage-wrap" id="stage-wrap">
+  <div class="stage" id="stage" role="img" aria-label="うさぎさん">
+    <div id="scene" class="scene-host"></div>
+    <!-- 重なり要素：クリックを奪わない（左上の隅。うさぎさんの外） -->
+    <div class="overlay count" id="count" aria-live="polite">0回</div>
+    <div class="overlay notice" id="notice" aria-live="polite"></div>
+    <div class="overlay particles" id="particles"></div>
+  </div>
+</main>
+
+<footer class="bottom">
+  <p class="guide" id="guide">うさぎさんをもちもちしてね</p>
+  <div class="foot-row">
+    <!-- 飾りの選択：左下の小さなボタン。うさぎの描画領域の外 -->
+    <div class="decor-bar" id="decor-bar" role="group" aria-label="かざり"></div>
+    <p class="credit">wagomuchan／もとこ</p>
+  </div>
+</footer>
+
+<script src="js/logic.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* もちうさ レイアウト骨組み */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #fff6ee;
+  color: #6b4a3a;
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  /* 主役領域：短辺の約76%（70〜80%の範囲） */
+  --stage: min(76vmin, 100%);
+  touch-action: manipulation; overscroll-behavior: none; -webkit-tap-highlight-color: transparent;
+}
+
+/* 方針：回数表示・粒子など重なり要素は操作を奪わない */
+.overlay { pointer-events: none; }
+
+.top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 8px; padding: 8px 12px 0;
+}
+.titles { min-width: 0; }
+h1 { margin: 0; font-size: clamp(20px, 4.5vmin, 32px); line-height: 1.2; }
+.hook { margin: 2px 0 0; font-size: clamp(11px, 2.4vmin, 15px); }
+.aux { display: flex; gap: 6px; flex: none; }
+.aux button {
+  font: inherit; font-size: 12px; padding: 4px 10px; min-height: 32px;
+  border: 1px solid #e3c9b8; border-radius: 16px; background: #fff; color: inherit;
+}
+
+.stage-wrap { display: grid; place-items: center; min-height: 0; padding: 4px; container-type: size; }
+.stage {
+  position: relative;
+  width: min(100cqw, 100cqh); height: min(100cqw, 100cqh);
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 6px 22px rgba(107, 74, 58, .25);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer;
+}
+/* 縦長（スマホ縦持ち）：舞台を縦に伸ばし、うさぎさんを幅いっぱいに大きく見せる（上限は絵の比率） */
+@container (max-aspect-ratio: 1/1) {
+  .stage { width: 100cqw; height: min(100cqh, 122cqw); } /* 絵の縦横比（400:488）に合わせ、左右の大福・お茶が切れないようにする */
+}
+.scene-host, .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.count {
+  position: absolute; top: 8px; left: 8px; padding: 2px 10px;
+  border-radius: 14px; background: rgba(255, 250, 240, .8);
+  font-size: clamp(12px, 3vmin, 18px);
+}
+.particles { position: absolute; inset: 0; overflow: hidden; }
+.particle { position: absolute; pointer-events: none; will-change: transform, opacity; }
+.notice {
+  position: absolute; top: 8px; right: 8px; max-width: 55%; padding: 2px 10px; border-radius: 14px;
+  background: rgba(255, 250, 240, .85); font-size: clamp(11px, 2.8vmin, 16px);
+  opacity: 0; transition: opacity .4s;
+}
+.notice.show { opacity: 1; }
+
+/* 隠しプレビュー（?face=all）：7表情を並べて確認する。通常表示には出ない */
+body.preview { height: auto; min-height: 100dvh; overflow: auto; display: block; }
+body.preview .stage-wrap { place-items: start stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; padding: 10px; container-type: normal; }
+body.preview .stage { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+body.preview figure { margin: 0; text-align: center; font-size: 13px; }
+body.preview figcaption { margin-top: 2px; }
+
+.bottom { text-align: center; padding: 0 12px 8px; }
+.guide { margin: 0; font-size: clamp(13px, 2.8vmin, 17px); transition: opacity .6s; }
+.guide.touched { opacity: 0; } /* 触り始めたら消える（高さは保つので画面がずれない） */
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; }
+.credit { margin: 0; font-size: 10px; opacity: .6; flex: none; }
+.decor-bar { display: flex; gap: 4px; align-items: center; }
+.decor-btn {
+  width: 32px; height: 32px; padding: 0; display: grid; place-items: center; flex: none;
+  border: 1px solid #e3c9b8; border-radius: 16px; background: #fff; color: #b8998a; font: inherit; font-size: 13px; cursor: pointer;
+}
+.decor-btn[aria-pressed="true"] { border-color: #e6708a; box-shadow: 0 0 0 2px #fbd2da; }
+.decor-btn.locked { opacity: .45; cursor: default; }
+.decor-btn svg { display: block; }
+.decor-btn .none { width: 14px; height: 14px; border: 2px solid #d9b8a6; border-radius: 50%; position: relative; }
+.decor-btn .none::after { content: ""; position: absolute; left: 50%; top: -2px; width: 2px; height: 14px; background: #d9b8a6; transform: rotate(45deg); }
+.decor-btn.pop { animation: pop .6s ease-out; }
+@keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .decor-btn.pop { animation: none; } .notice { transition: none; } }
+
+.aux button.off { opacity: .6; }
